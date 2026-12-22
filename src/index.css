@@ -1,0 +1,405 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Teacher Eliab Henrique — "Inglês sem legenda"
+   Conceito: cinema (principal) + pôster (energia) + game (tempero).
+   Tokens e componentes conforme DESIGN.md.
+   ============================================================ */
+
+@theme {
+  --font-anton: 'Anton', system-ui, sans-serif;
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-figtree: 'Figtree', system-ui, sans-serif;
+  --font-jersey: 'Jersey 15', ui-monospace, monospace;
+
+  /* Cores que mudam com o modo (apontam para vars em :root) */
+  --color-papel: var(--c-papel);
+  --color-bloco: var(--c-bloco);
+  --color-tinta: var(--c-tinta);
+
+  /* Cores fixas nos dois modos */
+  --color-ink: #13231a; /* tinta constante p/ texto sobre cor viva */
+  --color-creme: #f6f1e3; /* claro constante p/ texto sobre Mata */
+  --color-mata: #17402b;
+  --color-moeda: #f2b63c;
+  --color-azul: #7fb2ff;
+  --color-coral: #ff8061;
+  --color-folha: #5fc07c;
+
+  --radius-step: 4px;
+}
+
+:root {
+  --c-papel: #f6f1e3;
+  --c-bloco: #e9e1ca;
+  --c-tinta: #13231a;
+  /* legenda: faixa escura, texto claro (claro) */
+  --leg-bg: #13231a;
+  --leg-fg: #f6f1e3;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-papel: #0f1c15;
+    --c-bloco: #1a2f23;
+    --c-tinta: #f0ebdc;
+    /* legenda invertida no modo noturno: faixa clara, texto escuro */
+    --leg-bg: #f0ebdc;
+    --leg-fg: #13231a;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-figtree);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-moeda);
+    color: var(--color-ink);
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-moeda);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+.rule {
+  border: 0;
+  border-top: 2px solid currentColor;
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* ---------- Tipografia ---------- */
+.kicker {
+  font-family: var(--font-figtree);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+}
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-anton);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(5.6rem, 14vw, 10.6rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.h1 .tag {
+  display: inline-block;
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: none;
+  font-size: 0.4em;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  background: var(--color-moeda);
+  color: var(--color-ink);
+  padding: 0.12em 0.3em 0.2em;
+  margin-top: 0.12em;
+  transform: translateY(-0.08em);
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-anton);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+.h2 .it {
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: none;
+  font-size: 0.62em;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+.body {
+  max-width: 58ch;
+}
+
+/* ---------- Botão principal (degrau de 4px) ---------- */
+.btn {
+  --step: var(--radius-step);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-figtree);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  background: var(--color-moeda);
+  color: var(--color-ink);
+  clip-path: polygon(
+    var(--step) 0,
+    calc(100% - var(--step)) 0,
+    calc(100% - var(--step)) var(--step),
+    100% var(--step),
+    100% calc(100% - var(--step)),
+    calc(100% - var(--step)) calc(100% - var(--step)),
+    calc(100% - var(--step)) 100%,
+    var(--step) 100%,
+    var(--step) calc(100% - var(--step)),
+    0 calc(100% - var(--step)),
+    0 var(--step),
+    var(--step) var(--step)
+  );
+  transition: transform 0.18s ease-out, filter 0.18s ease-out;
+}
+.btn:hover {
+  filter: brightness(0.95);
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:focus-visible {
+  outline-color: var(--color-ink);
+}
+.btn svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Variante escura (sobre fundo Moeda) */
+.btn--ink {
+  background: var(--color-ink);
+  color: var(--color-creme);
+}
+.btn--ink:focus-visible {
+  outline-color: var(--color-creme);
+}
+
+/* ---------- Legenda PT/EN ---------- */
+.legenda {
+  background: var(--leg-bg);
+  color: var(--leg-fg);
+  padding: 0.7rem 1rem 0.6rem;
+}
+.legenda-text {
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  transition: opacity 0.18s ease-out;
+}
+.legenda-link {
+  margin-top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  min-height: 44px;
+  font-family: var(--font-figtree);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: inherit;
+  opacity: 0.8;
+  cursor: pointer;
+}
+.legenda-link:hover {
+  opacity: 1;
+}
+
+/* ---------- Quadro de filme ---------- */
+.film {
+  background: #0b0b0b;
+  overflow: hidden;
+}
+.film-bar {
+  height: 34px;
+  background: #000;
+}
+.film-scene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  background: #16281e;
+  color: var(--color-creme);
+  overflow: hidden;
+}
+.film-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Tinta cinematográfica na paleta Mata, pra casar com o site e dar clima */
+.film-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(23, 64, 43, 0.35) 0%, rgba(11, 20, 15, 0.62) 100%),
+    radial-gradient(120% 90% at 50% 20%, transparent 40%, rgba(11, 20, 15, 0.35) 100%);
+}
+
+/* ---------- Adesivo ---------- */
+.sticker {
+  --fill: var(--color-azul);
+  display: inline-grid;
+  place-items: center;
+  padding: 0.5rem;
+  background: var(--fill);
+  border: 5px solid var(--color-ink);
+  color: var(--color-ink);
+}
+.sticker svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Placar (pixel) ---------- */
+.placar {
+  font-family: var(--font-jersey);
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Caminho (estrada) ---------- */
+.road {
+  position: relative;
+}
+.road-line {
+  position: absolute;
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-creme) 0 18px,
+    transparent 18px 34px
+  );
+}
+.road-line-v {
+  position: absolute;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-creme) 0 18px,
+    transparent 18px 34px
+  );
+}
+
+/* ---------- Painel de player ---------- */
+.player {
+  color: var(--color-ink);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  padding: 2rem clamp(1.5rem, 3vw, 2.5rem) 2.2rem;
+  transition: transform 0.18s ease-out;
+}
+.player:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- FAQ ---------- */
+.faq-item {
+  border-top: 2px solid currentColor;
+}
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: var(--font-figtree);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.faq-sign {
+  font-family: var(--font-jersey);
+  font-size: 1.8rem;
+  line-height: 1;
+  flex: none;
+}
+.faq-a {
+  padding: 0 0 1.3rem;
+  max-width: 58ch;
+}
+
+/* ---------- Botão flutuante (mobile) ---------- */
+.wa-dock {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.wa-dock .btn {
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
