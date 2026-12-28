@@ -25,7 +25,7 @@ export default function Professor() {
         <div>
           <p className="kicker opacity-70">O professor</p>
           <h2 id="prof-title" className="h2 mt-3">
-            DEZ ANOS
+            OITO ANOS
             <br />
             <span className="it">morando nos Estados Unidos</span>
           </h2>
