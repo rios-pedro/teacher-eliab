@@ -3,8 +3,8 @@
 const FORMACAO = ''
 
 const TIMELINE = [
-  { when: 'Aos 9 anos', what: 'Mudei pros Estados Unidos ainda criança.' },
-  { when: 'Por 10 anos', what: 'Aprendi inglês vivendo, não decorando apostila.' },
+  { when: 'Aos 12 anos', what: 'Mudei pros Estados Unidos ainda criança.' },
+  { when: 'Por 8 anos', what: 'Aprendi inglês vivendo, não decorando apostila.' },
   { when: 'Hoje', what: 'Ensino o inglês que se usa pra conversar de verdade.' },
 ]
 
